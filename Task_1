@@ -1,0 +1,16 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+
+data = {
+    'Name': ['Alice', 'Bob', 'Charlie', 'David', 'Eva', 'Frank', 'Grace', 'Hannah', 'Ivan', 'Judy'],
+    'Gender': ['Female', 'Male', 'Male', 'Male', 'Female', 'Male', 'Female', 'Female', 'Male', 'Female']
+}
+df = pd.DataFrame(data)
+gender_counts = df['Gender'].value_counts()
+plt.figure(figsize=(6, 4))
+plt.bar(gender_counts.index, gender_counts.values, color=['lightcoral', 'lightblue'])
+plt.title('Gender Distribution')
+plt.xlabel('Gender')
+plt.ylabel('Count')
+plt.grid(axis='y', linestyle='--', alpha=0.5)
+plt.show()
